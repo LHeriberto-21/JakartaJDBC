@@ -5,13 +5,12 @@ public class Courses {
     private String name;
     private String description;
     private String instructor;
-    private Double duration;
-
+    private double duration;
 
     public Courses() {
     }
 
-    public Courses(Long id, String name, String description, String instructor, Double duration) {
+    public Courses(Long id, String name, String description, String instructor, double duration) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -47,11 +46,11 @@ public class Courses {
         return instructor;
     }
 
-    public Double getDuration() {
+    public double getDuration() {
         return duration;
     }
 
-    public void setDuration(Double duration) {
+    public void setDuration(double duration) {
         this.duration = duration;
     }
 

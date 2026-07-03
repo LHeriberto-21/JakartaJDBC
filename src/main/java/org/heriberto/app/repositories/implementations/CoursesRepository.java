@@ -1,5 +1,6 @@
 package org.heriberto.app.repositories.implementations;
 
+import org.heriberto.app.exceptions.ServiceJdbcException;
 import org.heriberto.app.models.Courses;
 import org.heriberto.app.repositories.interfaces.Repository;
 
@@ -29,8 +30,6 @@ public class CoursesRepository implements Repository<Courses> {
                 Courses c = querySelector(rs);
                 courses.add(c);
             }
-        } catch (SQLException exception) {
-            throw new RuntimeException(exception);
         }
         return courses;
     }
@@ -49,8 +48,6 @@ public class CoursesRepository implements Repository<Courses> {
                     courses = querySelector(rs);
                 }
             }
-        } catch (SQLException exception) {
-            throw new RuntimeException(exception);
         }
         return courses;
     }
@@ -93,8 +90,6 @@ public class CoursesRepository implements Repository<Courses> {
                 ps.setLong(5, courses.getId());
             }
             ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException(e.getMessage(), e.getCause());
         }
     }
 
@@ -104,10 +99,11 @@ public class CoursesRepository implements Repository<Courses> {
         String query = "delete from cursos where id = ?";
 
         try (PreparedStatement ps = connection.prepareStatement(query)) {
-            if (id != null) {
+            if (id != null ) {
                 ps.setLong(1, id);
+                ps.executeUpdate();
             } else {
-                System.out.println("Es nulo, pay");
+                throw new ServiceJdbcException("Es nulo");
             }
         }
     }
