@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.util.List;
 
-@WebServlet({"/courses", "/index.html"})
+@WebServlet({"/cursos", "/index.html"})
 public class CourseServlet extends HttpServlet {
 
     @Override
@@ -26,7 +26,6 @@ public class CourseServlet extends HttpServlet {
         req.setAttribute("titulo", "Tarea 9: Listado de cursos");
         req.setAttribute("cursos", courses);
         getServletContext().getRequestDispatcher("/listar.jsp").forward(req, resp);
-
 
     }
 }

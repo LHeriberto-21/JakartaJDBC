@@ -9,10 +9,11 @@ import org.heriberto.app.service.interfaces.ICourseService;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 public class CoursesService implements ICourseService {
 
-    private Repository<Courses> coursesRepository;
+    private final Repository<Courses> coursesRepository;
 
     public CoursesService(Connection connection) {
         this.coursesRepository = new CoursesRepository(connection);
@@ -37,9 +38,9 @@ public class CoursesService implements ICourseService {
     }
 
     @Override
-    public Courses byId(Long id) {
+    public Optional<Courses> byId(Long id) {
         try {
-            return coursesRepository.byId(id);
+            return Optional.ofNullable(coursesRepository.byId(id));
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
