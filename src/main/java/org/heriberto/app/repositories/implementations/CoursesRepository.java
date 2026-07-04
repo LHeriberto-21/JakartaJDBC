@@ -23,7 +23,7 @@ public class CoursesRepository implements Repository<Courses> {
 
         try (
                 Statement st = connection.createStatement();
-                ResultSet rs = st.executeQuery(query);
+                ResultSet rs = st.executeQuery(query)
         ) {
 
             while (rs.next()) {
